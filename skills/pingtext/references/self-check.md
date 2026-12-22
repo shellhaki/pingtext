@@ -55,9 +55,12 @@ Every other assigned value counts as a literal. If in doubt, remove the value an
 
 Pingback's Starter plan allows 5 knowledge sources and 50 passages. `pingtext.md` is one file, so it is one source — passages are the binding limit.
 
-- Estimate the passage count as: number of `##` sections, plus one extra for every very long section that Theo would likely split.
-- Target at most about 40 passages (40 sections of roughly one passage each), which fits the 50-passage cap with margin.
-- If the estimate approaches 50, split long sections into separate user questions or cut the least important topics.
+Pingback chunks a document into passages of up to ~600 characters, splitting along headings: short sibling sections can pack into one passage together, and any section over ~600 characters splits into more than one, each copy repeating the heading as context. "Very long" has a concrete threshold — it's not a judgment call.
+
+- For each `##` section, check its length including the heading line. Under ~500 characters: counts as (at most) one passage. Over ~600 characters: count `ceil(length / 520)` passages for it (520 leaves room for the ~80-character overlap between split pieces).
+- Several adjacent short sections may collapse into fewer passages than their heading count — a reasonable estimate, not a guaranteed floor.
+- Target at most about 40 passages total across the file, which fits the 50-passage cap with margin.
+- If the estimate approaches 50, split any section over ~500 characters into separate user questions, or cut the least important topics.
 - The preview at upload time shows the real passage count. Tell the user to check it there, and to use Test retrieval in Pingback to confirm the answers match the sections.
 
 ## Accuracy check

@@ -118,4 +118,4 @@ Calling AI models, uploading to Pingback, accounts, a web UI, and automatic upda
 
 ## 8. Assumptions
 
-- The limits of 40 sections and 30,000 characters are starting guesses. Pingback's way of splitting passages is not confirmed, so both numbers live in one config file (`src/config.ts`).
+- The limits of 40 sections and 30,000 characters were starting guesses when this was a CLI with the numbers in one config file (`src/config.ts`). As of 2026-12-23, Pingback's chunking is confirmed: a document is split along its `##` headings into passages of up to ~600 characters, with short sibling sections able to pack into a single passage and any section over ~600 characters splitting into several. The 40-section budget is only a safe proxy for the real 50-passage cap when every section stays under ~500 characters; the skill and self-check now say this explicitly rather than treating "one section ≈ one passage" as always true.

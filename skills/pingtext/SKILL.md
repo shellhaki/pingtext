@@ -36,12 +36,19 @@ Write one `##` heading per topic, worded the way a user would ask about it. Each
 - Troubleshooting is symptom, cause, fix — one block per problem.
 - Do not repeat information across sections. Link, don't duplicate.
 - Hard limits: at most 40 sections and 30,000 characters. If you are near either, cut the least important topics.
+- Keep each section under ~500 characters so it stays one passage — see "Fit the Starter plan" below for why.
 
 ### Fit the Starter plan
 
 Pingback's Starter plan allows 5 knowledge sources and 50 passages. `pingtext.md` is one file, so it is one source — passages are the binding limit. Keep the file to at most about 40 passages so it fits Starter with margin.
 
-The working rule: one topic per heading makes each section roughly one passage, so 40 sections stay under 50 passages. Keep sections short — if a section runs long, split it into two headings a user would ask separately (for example, "How do I reset my password?" and "Why is my reset link expired?"). Count sections and characters in the self-check, and tell the user to confirm the real passage count in Pingback's upload preview.
+Pingback splits a document into passages of up to ~600 characters, and it does this *along your headings*: short, sibling sections get packed together into one passage, while a single section longer than ~600 characters gets split into several, each repeating its heading as context. So the real rule isn't "one heading, one passage" in either direction:
+
+- A heading-to-passage count of roughly 1:1 only holds when each section is under ~500 characters (leaving room for the heading itself).
+- Several short, closely related sections can end up sharing one passage — that's fine, it doesn't cost budget.
+- One section well over ~600 characters becomes two or more passages — this is the actual way to silently blow past the 50-passage cap while still counting "40 sections" at the top of the file.
+
+Keep each section comfortably under ~500 characters. If a section runs long, split it into two headings a user would ask separately (for example, "How do I reset my password?" and "Why is my reset link expired?"). Count sections and characters in the self-check, and tell the user to confirm the real passage count in Pingback's upload preview.
 
 ### 4. Never include
 
