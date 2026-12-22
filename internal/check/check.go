@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"pingtext/internal/config"
+	"github.com/shellhaki/pingtext/internal/config"
 )
 
 type Severity int

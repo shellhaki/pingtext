@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"pingtext/internal/check"
+	"github.com/shellhaki/pingtext/internal/check"
 )
 
 func newCheckCmd() *cobra.Command {

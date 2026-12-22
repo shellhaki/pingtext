@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"pingtext/internal/config"
+	"github.com/shellhaki/pingtext/internal/config"
 )
 
 func ruleNames(content string) map[string]bool {

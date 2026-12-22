@@ -7,9 +7,9 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"pingtext/internal/clipboard"
-	"pingtext/internal/instructions"
-	"pingtext/internal/tui"
+	"github.com/shellhaki/pingtext/internal/clipboard"
+	"github.com/shellhaki/pingtext/internal/instructions"
+	"github.com/shellhaki/pingtext/internal/tui"
 )
 
 type ExitError struct {

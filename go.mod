@@ -1,4 +1,4 @@
-module pingtext
+module github.com/shellhaki/pingtext
 
 go 1.27.3
 

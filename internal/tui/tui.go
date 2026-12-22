@@ -8,7 +8,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"pingtext/internal/clipboard"
+	"github.com/shellhaki/pingtext/internal/clipboard"
 )
 
 type model struct {

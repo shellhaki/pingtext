@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"pingtext/cmd"
+	"github.com/shellhaki/pingtext/cmd"
 )
 
 var version = "0.1.0"
