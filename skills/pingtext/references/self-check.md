@@ -51,6 +51,15 @@ Every other assigned value counts as a literal. If in doubt, remove the value an
 - No information appears twice in different sections.
 - At most 40 sections and 30,000 characters. Count them; do not estimate.
 
+## Passage budget (Starter plan)
+
+Pingback's Starter plan allows 5 knowledge sources and 50 passages. `pingtext.md` is one file, so it is one source — passages are the binding limit.
+
+- Estimate the passage count as: number of `##` sections, plus one extra for every very long section that Theo would likely split.
+- Target at most about 40 passages (40 sections of roughly one passage each), which fits the 50-passage cap with margin.
+- If the estimate approaches 50, split long sections into separate user questions or cut the least important topics.
+- The preview at upload time shows the real passage count. Tell the user to check it there, and to use Test retrieval in Pingback to confirm the answers match the sections.
+
 ## Accuracy check
 
 - Every fact traces to something you read in the project. Delete anything you cannot point at.

@@ -37,6 +37,12 @@ Write one `##` heading per topic, worded the way a user would ask about it. Each
 - Do not repeat information across sections. Link, don't duplicate.
 - Hard limits: at most 40 sections and 30,000 characters. If you are near either, cut the least important topics.
 
+### Fit the Starter plan
+
+Pingback's Starter plan allows 5 knowledge sources and 50 passages. `pingtext.md` is one file, so it is one source — passages are the binding limit. Keep the file to at most about 40 passages so it fits Starter with margin.
+
+The working rule: one topic per heading makes each section roughly one passage, so 40 sections stay under 50 passages. Keep sections short — if a section runs long, split it into two headings a user would ask separately (for example, "How do I reset my password?" and "Why is my reset link expired?"). Count sections and characters in the self-check, and tell the user to confirm the real passage count in Pingback's upload preview.
+
 ### 4. Never include
 
 - Passwords, keys, tokens, connection strings, or environment variable values. Name variables; never give their values.

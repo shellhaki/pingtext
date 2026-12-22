@@ -16,7 +16,7 @@ The agent installs the skill and loads it, then uses it to produce the file — 
 
 1. **Read the project.** The skill starts with what the product does and who it is for, then inventories every user-facing page, command, and task — with the exact button and menu labels a user sees.
 2. **Draft sections.** One `##` per topic, each worded the way a user would ask and each complete on its own. Steps are numbered with expected results; plans, prices, and limits are tables; troubleshooting is symptom, cause, fix.
-3. **Run the self-check.** The skill scans for secrets, internal leaks, guessed facts, and length — at most 40 sections and 30,000 characters.
+3. **Run the self-check.** The skill scans for secrets, internal leaks, guessed facts, and length: at most 40 sections and 30,000 characters, which lands at around 40 passages — inside Pingback's Starter limit of 5 sources and 50 passages.
 4. **Write `pingtext.md`.** Anything the agent could not confirm is reported in the chat, never in the file.
 
 ## Updating when things change

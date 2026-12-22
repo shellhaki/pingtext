@@ -26,7 +26,7 @@ skills/pingtext/
 - One `##` per user question, each section self-contained; steps numbered with expected results; plans as tables; troubleshooting as symptom → cause → fix; no cross-section repetition.
 - Never include secrets, PII, admin/internal paths, source paths, unreleased features. Name variables, never their values.
 - Self-check before writing (secret scan + placeholders + structure + length + accuracy). Unconfirmed items reported in chat, never in the file.
-- At most 40 sections and 30,000 characters — the same numbers that lived in the Go config, now stated in the skill.
+- At most 40 sections and 30,000 characters — the same numbers that lived in the Go config, now stated in the skill. Pingback's docs (2026-12-22) confirm Starter is 5 sources / 50 passages; one section ≈ one passage, so the budgets fit Starter with margin. The skill's self-check adds a passage estimate and defers the exact count to Pingback's upload preview.
 
 ## Update flow
 
