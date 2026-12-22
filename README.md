@@ -1,103 +1,58 @@
 # pingtext
 
-`pingtext` is a CLI that gives an AI coding agent the instructions to write `pingtext.md`, a customer-support knowledge file for a [Pingback](https://pingback.live) chatbot. You then upload `pingtext.md` (or paste its content) into Pingback.
+`pingtext` is a skill that teaches an AI coding agent to write `pingtext.md` — the customer-support knowledge file that a [Pingback](https://pingback.live) chatbot reads to answer your users.
 
-`pingtext` calls no AI model, needs no API key, and sends nothing over the network.
+The agent already reads your project. The skill gives it the judgment: what to include, what to leave out, and how to structure the file so the chatbot answers well.
 
 ## Install
 
-```sh
-go install github.com/shellhaki/pingtext@latest
+Paste this into any agent that can read your project (Muse, Gemini, or another coding agent):
+
+> Install the pingtext skill from https://github.com/shellhaki/pingtext into this session: clone the repo, link `skills/pingtext/` into your skills directory, and load it into the current session. Then write `pingtext.md` for this project using that skill.
+
+The agent installs the skill and loads it, then uses it to produce the file — and to keep the file current when things change.
+
+## How it works
+
+1. **Read the project.** The skill starts with what the product does and who it is for, then inventories every user-facing page, command, and task — with the exact button and menu labels a user sees.
+2. **Draft sections.** One `##` per topic, each worded the way a user would ask and each complete on its own. Steps are numbered with expected results; plans, prices, and limits are tables; troubleshooting is symptom, cause, fix.
+3. **Run the self-check.** The skill scans for secrets, internal leaks, guessed facts, and length — at most 40 sections and 30,000 characters.
+4. **Write `pingtext.md`.** Anything the agent could not confirm is reported in the chat, never in the file.
+
+## Updating when things change
+
+Keep the skill loaded in your agent session. When the product changes, say so — the agent regenerates `pingtext.md` from scratch (never by reusing the old file), re-runs the self-check, replaces the file, and tells you what changed. Delete the old source in Pingback and upload the new file.
+
+## What's inside
+
+```
+skills/pingtext/
+  SKILL.md                    workflow, section contract, rules
+  references/self-check.md    secret patterns, placeholders, structure checks
+  references/examples.md      good and bad support sections
 ```
 
-Prebuilt binaries for macOS and Linux (amd64/arm64) are attached to each GitHub release.
+The skill is plain Markdown written for agents. It calls no AI model itself, needs no API key, and sends nothing over the network — the agent you already use does the writing.
 
-## User flow
+## The format
 
-1. Run `pingtext` in your project. On a terminal, an interactive view opens with the instructions — press `c` to copy them to the clipboard.
-2. Paste them into an agent that can read the project — Claude, Gemini, or any other coding agent.
-3. The agent reads the project and writes `pingtext.md` in the project root.
-4. Run `pingtext check` to scan `pingtext.md` for secrets and other things that should not be uploaded.
-5. Upload `pingtext.md` to Pingback, or paste its content.
+One heading per question, self-contained sections, nothing a developer would recognise as the codebase:
 
-When the product changes, delete the old source in Pingback and repeat these steps. `pingtext` never updates your Pingback source automatically.
+```markdown
+## How do I reset my password?
 
-## Commands
+1. Go to **Settings**, then **Account**.
+2. Under **Security**, click **Reset password**.
+3. Enter your email address and click **Send reset link**.
+4. Open the email and click the link, then set your new password.
+   The link expires after 30 minutes.
 
-### `pingtext`
-
-On a terminal: interactive view with the instructions. Press `c` to copy, `q` to quit. When piped or when output is not a terminal, it copies to the clipboard and prints one line; if the clipboard is unavailable, it prints the instructions to stdout and explains on stderr.
-
-| Flag | Behavior |
-|---|---|
-| `--print` | Print instructions to stdout only, so you can pipe them, e.g. `pingtext --print \| my-agent` |
-| `--exclude <list>` | Comma-separated topics to leave out, e.g. `pingtext --exclude "billing,admin"`. Each item becomes a `- <topic>` line at the end of the "Never include" list. Spaces are trimmed, empty items and duplicates ignored |
-| `--help` | Show help |
-| `--version` | Show version |
-
-Without `--print`, each excluded topic is appended when `--exclude` is given. With `--print`, output is the instructions only, safe to pipe.
-
-### `pingtext check [file]`
-
-Scans a file — `pingtext.md` by default — for secrets and other dangerous content. No network access, no AI calls.
-
-```sh
-pingtext check            # checks ./pingtext.md
-pingtext check docs.md    # checks a specific file
+You should see a confirmation message: "Your password has been reset."
 ```
 
-Exit codes:
+## A note about change
 
-| Code | Meaning |
-|---|---|
-| `0` | Clean, or warnings only |
-| `1` | Errors found — do not upload |
-| `2` | File missing or unreadable |
-
-Each finding is reported with a line number, rule name, and masked excerpt (first 4 characters, then `****`). Full secrets are never printed.
-
-**Errors** (exit `1`):
-
-- Private key blocks (`-----BEGIN ... PRIVATE KEY-----`)
-- AWS access key IDs (`AKIA` + 16 characters)
-- GitHub tokens, Stripe secret keys (`sk_live_…`, `sk_test_…`), Slack tokens (`xox…`), OpenAI-style keys (`sk-…`), and Google API keys (`AIza…`)
-- JSON Web Tokens
-- Connection strings containing a password (`postgres://`, `mysql://`, `mongodb://`, `redis://`, including `+srv` and `rediss` forms)
-- Assignments to names containing `SECRET`, `TOKEN`, `PASSWORD`, or `API_KEY` with a literal value
-
-**Warnings** (exit `0`):
-
-- `localhost`, `.local`, `.internal`, and private IP addresses
-- Paths containing `/admin` or `/internal`
-- Source file paths such as `src/...`
-- Files longer than 30,000 characters, or with more than 40 `##` sections
-
-Placeholders such as `<your-token>`, `YOUR_API_KEY`, `xxxx`, and `...` are not errors. Bare variable names without a value are not errors either.
-
-### A note about `check`
-
-`check` catches **known patterns only**. It cannot judge whether the content is accurate, which facts the agent guessed, or whether a secret was obfuscated in a form the patterns do not recognise. Someone should still read the file before uploading it to Pingback.
-
-## Development
-
-Requirements: Go 1.24 or later.
-
-```sh
-go build ./...             # build
-go test -race ./...        # tests
-go vet ./...               # vet
-gofmt -l .                 # formatting (empty output means clean)
-```
-
-Version is stamped at build time:
-
-```sh
-go build -ldflags "-X main.version=1.2.3" .
-```
-
-The limits of 40 sections and 30,000 characters live in `internal/config/config.go`. They are starting guesses — Pingback's way of splitting passages is not confirmed, so update them there when you learn more.
-
-Specs and the implementation plan are in `specs/`.
+The Go CLI that previously implemented this (releases v0.1.0–v0.1.3, with its `check` command) is preserved in git history and GitHub releases. The project is now skill-first: the skill carries the same rules as prose with grep patterns instead of binaries. Specs and the implementation plan are in `specs/`.
 
 ## License
 

@@ -25,6 +25,8 @@ When the product changes, the user deletes the old source in Pingback and repeat
 - Tests with `node:test`
 
 > Note (2026-12-22): the stack was changed by user decision to **Go 1.24+ with Cobra and Bubble Tea**, distributed via GitHub releases and `go install`. Behavior, commands, exit codes, and check rules below are unchanged.
+>
+> Note (2026-12-22, later): the product pivoted from a CLI to an **agent skill** (`skills/pingtext/`). The instructions in §5 now live in the skill, expanded with structure rules and examples. The Go CLI remains in git history and releases v0.1.0–v0.1.3. The remaining sections of this document describe the skill-first model.
 
 ## 4. Commands
 

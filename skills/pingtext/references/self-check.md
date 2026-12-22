@@ -1,0 +1,57 @@
+# pingtext self-check
+
+Run every check below against the finished `pingtext.md` before saying it is done. Fix anything that fails. A checklist you did not run is a checklist you did not pass.
+
+## The file must not contain a secret
+
+Scan for these patterns. Any match (except the placeholders in the next section) means the file is not finished:
+
+- Private key blocks: `-----BEGIN ... PRIVATE KEY-----`
+- AWS keys: `AKIA` followed by 16 characters
+- GitHub tokens: `ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_` with a token-length body, `github_pat_...`
+- Stripe secrets: `sk_live_...`, `sk_test_...`, `rk_live_...`, `rk_test_...`
+- Slack tokens: `xoxp-...`, `xoxb-...`, `xoxa-...`, `xoxr-...`, `xoxs-...`
+- OpenAI-style keys: `sk-` followed by a long run of characters
+- Google API keys: `AIza` followed by 35 characters
+- JWTs: three base64url parts starting with `eyJ`, separated by dots
+- Connection strings with a password: `postgres://`, `mysql://`, `mongodb://` (and `mongodb+srv://`), `redis://` / `rediss://` with `:password@` inside
+- Assignments with a literal value to names containing `SECRET`, `TOKEN`, `PASSWORD`, or `API_KEY`
+
+Suggested grep (adjust to your tools):
+
+```sh
+rg -n 'BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|eyJ[A-Za-z0-9_-]+\.eyJ' pingtext.md
+rg -ni 'SECRET\s*[:=]\s*\S|TOKEN\s*[:=]\s*\S|PASSWORD\s*[:=]\s*\S|API_KEY\s*[:=]\s*\S' pingtext.md
+rg -n '://[^/\s@]+:[^@\s]+@' pingtext.md
+```
+
+## Placeholders pass; literals do not
+
+These values are documentation, not secrets:
+
+- `<your-token>`, `<API_KEY>` — anything in angle brackets
+- `YOUR_API_KEY`, `YOUR_...`, `xxxx`, `...`
+- `$VAR`, `${VAR}`, `process.env.HOME`
+- A bare variable name with no value (`API_TOKEN`, `SECRET`) — it names something, it does not hold it
+
+Every other assigned value counts as a literal. If in doubt, remove the value and name the variable instead.
+
+## Nothing internal leaks
+
+- No `localhost`, `.local`, or `.internal` hosts, and no private IP addresses (`10.x`, `172.16–31.x`, `192.168.x`, `127.x`).
+- No `/admin` or `/internal` paths.
+- No source file paths (`src/...` or similar).
+
+## Structure checks
+
+- Every `##` heading is a question a user would ask.
+- Each section can be read alone — no "as mentioned above", no section that only works next to another.
+- Steps are numbered and end with the expected result ("you should see ...").
+- Plans, prices, and limits are tables, not prose.
+- No information appears twice in different sections.
+- At most 40 sections and 30,000 characters. Count them; do not estimate.
+
+## Accuracy check
+
+- Every fact traces to something you read in the project. Delete anything you cannot point at.
+- Everything you guessed or could not confirm goes in your reply to the user, never in the file.
